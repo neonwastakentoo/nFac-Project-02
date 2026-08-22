@@ -36,7 +36,7 @@ AI настроил Vitest с алиасом `@/`, замокал `@/lib/db` и 
 ## Definition of Done
 
 - [x] Репозиторий: единая ветка разработки, отдельные коммиты по ролям.
-- [ ] Деплой: плейсхолдер в README (деплоя ещё нет).
+- [x] Деплой: https://n-fac-project-02.vercel.app/ (Vercel, автодеплой из `main`).
 - [x] README.md: стек, функционал, инструкция запуска.
 - [x] WORKFLOW.md: этот файл.
 - [x] `ai-rules/` от каждой роли (`backend`, `ai`, `frontend`, `qa`).
