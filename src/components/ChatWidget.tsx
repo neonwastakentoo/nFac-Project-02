@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 type ChatMessage = {
   role: "user" | "assistant" | "error";
@@ -13,7 +13,8 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const sendMessage = async () => {
+  const sendMessage = async (e?: FormEvent) => {
+    e?.preventDefault();
     const text = input.trim();
     if (!text || isLoading) return;
 
@@ -80,20 +81,21 @@ export function ChatWidget() {
             {isLoading && <div className="text-xs text-slate-400">Печатает...</div>}
           </div>
 
-          <div className="flex gap-2 border-t border-slate-200 p-3">
+          <form className="flex gap-2 border-t border-slate-200 p-3" onSubmit={sendMessage}>
             <input
-              className="input"
+              className="input text-base"
               placeholder="Ваш вопрос..."
+              name="chat-message"
+              autoComplete="off"
+              autoCorrect="off"
+              enterKeyHint="send"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") sendMessage();
-              }}
             />
-            <button type="button" className="btn-primary" onClick={sendMessage} disabled={isLoading}>
+            <button type="submit" className="btn-primary" disabled={isLoading}>
               →
             </button>
-          </div>
+          </form>
         </div>
       )}
 
