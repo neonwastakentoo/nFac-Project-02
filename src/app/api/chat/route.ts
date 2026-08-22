@@ -16,6 +16,12 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const { reply } = await runAgent(message);
-  return NextResponse.json({ reply });
+  try {
+    const { reply } = await runAgent(message);
+    return NextResponse.json({ reply });
+  } catch (err) {
+    console.error("chat agent error:", err);
+    const detail = err instanceof Error ? err.message : "unknown error";
+    return NextResponse.json({ error: `Agent failed: ${detail}` }, { status: 500 });
+  }
 }
