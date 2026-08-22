@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Company {
+  id          String     @id @default(cuid())
+  name        String
+  description String
+  logoEmoji   String     @default("🏢")
+  city        String
+  vacancies   Vacancy[]
+}
+
+model Vacancy {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  city        String
+  grade       String   // junior | middle | senior | lead
+  format      String   // remote | office | hybrid
+  salaryFrom  Int
+  salaryTo    Int
+  skills      String   // comma-separated, sqlite has no native array type
+  createdAt   DateTime @default(now())
+  company     Company  @relation(fields: [companyId], references: [id])
+  companyId   String
+}
